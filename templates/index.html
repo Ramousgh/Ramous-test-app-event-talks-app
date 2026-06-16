@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track, search, and share the latest Google Cloud BigQuery release notes in a modern, glassmorphic real-time dashboard.">
+    <title>BigQuery Release Notes Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="glass-bg-glow"></div>
+    <div class="glass-bg-glow secondary"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-container">
+                    <i class="fa-solid fa-database logo-icon"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>BigQuery Release Notes</h1>
+                    <p class="subtitle">Stay updated with the latest BigQuery features, fixes, and updates</p>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <span id="cache-indicator" class="cache-badge">
+                    <i class="fa-solid fa-clock"></i> Cached
+                </span>
+                <button id="btn-refresh" class="btn-primary" aria-label="Refresh release notes">
+                    <i id="refresh-icon" class="fa-solid fa-arrows-rotate"></i>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Search & Filter Controls -->
+        <section class="controls-section">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search release notes (e.g. Gemini, partition, performance)..." aria-label="Search release notes">
+                <button id="clear-search" class="clear-btn" style="display: none;" aria-label="Clear search">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="filters-container">
+                <div class="filter-group">
+                    <span class="filter-label"><i class="fa-solid fa-tags"></i> Category:</span>
+                    <div class="tags-filters" id="category-filters-container">
+                        <button class="tag-filter active" data-category="all">All</button>
+                        <button class="tag-filter" data-category="feature">Feature</button>
+                        <button class="tag-filter" data-category="resolved">Resolved</button>
+                        <button class="tag-filter" data-category="issue">Issue</button>
+                        <button class="tag-filter" data-category="deprecation">Deprecation</button>
+                        <button class="tag-filter" data-category="other">Other</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Overview -->
+        <section class="overview-section" id="stats-section">
+            <div class="stat-card">
+                <span class="stat-num" id="stat-total">0</span>
+                <span class="stat-label">Total Updates</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" id="stat-features">0</span>
+                <span class="stat-label">Features</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" id="stat-resolved">0</span>
+                <span class="stat-label">Resolved Issues</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" id="stat-other">0</span>
+                <span class="stat-label">Others</span>
+            </div>
+        </section>
+
+        <!-- Main Content (Cards Grid) -->
+        <main class="content-main">
+            <div class="notes-grid" id="notes-container">
+                <!-- Skeleton Loader (Shown during fetch) -->
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state-view" style="display: none;">
+                <i class="fa-regular fa-folder-open empty-icon"></i>
+                <h3>No Release Notes Found</h3>
+                <p>Try adjusting your search query or category filters, or hit the refresh button to load latest updates.</p>
+                <button id="btn-reset-filters" class="btn-secondary">Reset Filters</button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 BigQuery Release Notes Dashboard. Built with Flask &amp; Vanilla Web Technologies.</p>
+            <p class="source-info">Data sourced from official <a href="https://docs.cloud.google.com/feeds/bigquery-release-notes.xml" target="_blank" rel="noopener noreferrer">Google Cloud Feed <i class="fa-solid fa-arrow-up-right-from-square"></i></a></p>
+        </footer>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
